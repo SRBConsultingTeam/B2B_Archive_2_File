@@ -1,7 +1,8 @@
 #
-#Fri Nov 06 09:21:47 UTC 2026
+#Wed Nov 11 08:28:36 UTC 2026
 ClearDataStore=false
 RepositoryId=CMISFileGateway
 connectionAddress=/archive/2/smb
 csrf=0
 httpsUR=Oauth2.Send
+SaveHeaderPayload=false

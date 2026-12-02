@@ -40,4 +40,14 @@
     <constraint/>
     <description/>
     <additionalMetadata/>
+  </parameter><parameter>
+    <key/>
+    <name>SaveHeaderPayload</name>
+    <type>xsd:boolean</type>
+    <isRequired>false</isRequired>
+    <constraint/>
+    <description>true: log all incoming headers as MPL custom header properties and the payload as MPL attachment(s)</description>
+    <additionalMetadata>
+      <isCombobox>false</isCombobox>
+    </additionalMetadata>
   </parameter><param_references><reference attribute_category="Sender" attribute_id="/attrId::xsrfProtection" attribute_uilabel="" param_key="csrf"/><reference attribute_category="Sender" attribute_id="/attrId::userRole" attribute_uilabel="" param_key="httpsUR"/><reference attribute_category="Sender" attribute_id="/attrId::urlPath" attribute_uilabel="" param_key="connectionAddress"/></param_references></parameters>

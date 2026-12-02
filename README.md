@@ -101,9 +101,9 @@ server only. Content download (`cmisselector=content`) is therefore not supporte
     read, the error names the target file and counts UTF-8 replacement characters, a sign that the
     binary content was converted to text before it reached the iFlow,
   - derives the target:
-    - direction `IN`: directory `<senderTradingPartnerName>/OUT`,
+    - direction `IN`: directory `<senderTradingPartnerName>/IN`,
       file `<senderMessageType>_<senderInterchangeControlNumber>.edi`
-    - direction `OUT`: directory `<receiverTradingPartnerName>/IN`,
+    - direction `OUT`: directory `<receiverTradingPartnerName>/OUT`,
       file `<receiverMessageType>_<receiverInterchangeControlNumber>.edi`
 - **Receiver:** file server adapter (**SMB or SFTP**). Which adapter, host and credentials
   are used depends on the end user's environment and is configured per installation

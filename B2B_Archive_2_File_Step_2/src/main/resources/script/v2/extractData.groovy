@@ -116,21 +116,25 @@ def Message processData(Message message) {
         message.setProperty(propName, v)
     }
 
-    // Derive archive directory / file name (directory direction is the opposite of interchangeDirection)
+    // Derive archive directory / file name (directory direction = interchangeDirection)
     def prop = { String n -> (props.get(n) ?: "").toString().trim() }
     String direction = prop("b2b:interchangeDirection").toUpperCase()
     String archiveDirectory
+    String side   // "sender" for IN, "receiver" for OUT: document standard / message type of that side
     if (direction == "IN") {
-        archiveDirectory = prop("b2b:senderTradingPartnerName") + "/OUT"
+        archiveDirectory = prop("b2b:senderTradingPartnerName") + "/IN"
+        side = "sender"
     } else if (direction == "OUT") {
-        archiveDirectory = prop("b2b:receiverTradingPartnerName") + "/IN"
+        archiveDirectory = prop("b2b:receiverTradingPartnerName") + "/OUT"
+        side = "receiver"
     } else {
         throw new IllegalStateException("Unexpected b2b:interchangeDirection: '" + direction + "'" +
                 (attachmentInfo ? ", attachments " + attachmentInfo : ""))
     }
-    // File name: <receiverDocumentStandard>_<receiverMessageType>_<receiverInterchangeCreationTime> (no suffix)
-    String archiveFileName = prop("b2b:receiverDocumentStandard") + "_" + prop("b2b:receiverMessageType") + "_" +
-            formatTimestamp(prop("b2b:receiverInterchangeCreationTime"))
+    // File name: <side>DocumentStandard_<side>MessageType_<receiverInterchangeCreationTime>_<side>InterchangeControlNumber
+    // (no suffix); side = sender for IN, receiver for OUT
+    String archiveFileName = prop("b2b:" + side + "DocumentStandard") + "_" + prop("b2b:" + side + "MessageType") + "_" +
+            formatTimestamp(prop("b2b:receiverInterchangeCreationTime")) + "_" + prop("b2b:" + side + "InterchangeControlNumber")
     message.setProperty("ArchiveDirectory", archiveDirectory)
     message.setProperty("ArchiveFileName", archiveFileName)
 
